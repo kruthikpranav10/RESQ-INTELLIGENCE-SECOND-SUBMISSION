@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#081522" />
+  <meta name="description" content="RESQ INTELLIGENCE — AI-assisted disaster assessment and emergency response decision support." />
+  <title>RESQ INTELLIGENCE | Disaster Response</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="RESQ Intelligence home"><span class="brand-mark">R</span><span><b>RESQ</b><small>INTELLIGENCE</small></span></a>
+      <div class="side-label">OPERATIONS</div>
+      <nav id="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Command Centre</button>
+        <button class="nav-item" data-page="analysis"><span>＋</span> New Analysis</button>
+        <button class="nav-item" data-page="agents"><span>◈</span> AI Agent Monitor</button>
+        <button class="nav-item" data-page="map"><span>⌖</span> Geospatial Intelligence</button>
+        <button class="nav-item" data-page="planner"><span>⇄</span> Response Planner</button>
+        <button class="nav-item" data-page="history"><span>◷</span> Incident History</button>
+        <button class="nav-item" data-page="reports"><span>▤</span> Reports & Exports</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-foot"><span class="pulse"></span> DECISION SUPPORT PROTOTYPE</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">AGENTIC AI DISASTER RESPONSE</div><h1 id="page-title">Command Centre</h1></div>
+        <div class="top-actions"><span id="api-status" class="status-pill unknown">● NOT CONNECTED</span><button class="icon-button" id="settings-shortcut" title="Backend settings" aria-label="Backend settings">⚙</button></div>
+      </header>
+      <div class="safety-note"><span>◆</span><p><b>Human verification required.</b> AI outputs are preliminary decision-support information. This prototype does not dispatch responders, verify casualties, or contact emergency services.</p></div>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero"><div><div class="eyebrow yellow">FROM DISASTER DATA TO LIFE-SAVING DECISIONS</div><h2>See the impact.<br><em>Support the response.</em></h2><p>Turn aerial and satellite imagery into structured observations, geospatial context and reviewable response recommendations.</p><button class="primary" data-goto="analysis">＋ Start new assessment</button></div><div class="hero-art"><div class="radar"><i></i><i></i><i></i><span>RESQ<br/>SCAN</span></div><div class="hero-chip chip-one">IMAGE INTELLIGENCE</div><div class="hero-chip chip-two">HUMAN-IN-LOOP</div></div></div>
+        <div class="metric-grid">
+          <article class="metric"><span class="metric-icon gold">▦</span><div><small>TOTAL INCIDENTS</small><b id="metric-incidents">—</b><span>Stored records</span></div></article>
+          <article class="metric"><span class="metric-icon blue">◈</span><div><small>OBJECT DETECTIONS</small><b id="metric-detections">—</b><span>YOLO inference results</span></div></article>
+          <article class="metric"><span class="metric-icon red">⌁</span><div><small>DAMAGE OBSERVATIONS</small><b id="metric-damage">—</b><span>Gemini visual assessment</span></div></article>
+          <article class="metric"><span class="metric-icon green">⌖</span><div><small>GEOREFERENCED POINTS</small><b id="metric-geo">—</b><span>Operator supplied only</span></div></article>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">LATEST ACTIVITY</div><h2>Recent incidents</h2></div><button class="text-button" data-goto="history">View history →</button></div>
+        <div id="recent-list" class="list-panel"><div class="empty-state">Connect the backend to load incident records.</div></div>
+        <div class="footnote">Priority scores remain unassessed when required evidence is missing. No live road, population, facility or rescue-resource feed is currently assumed.</div>
+      </section>
+
+      <section class="page" id="page-analysis">
+        <div class="section-head"><div><div class="eyebrow">IMAGE-TO-INTELLIGENCE WORKFLOW</div><h2>New disaster analysis</h2><p class="subhead">Upload one image and provide the incident context. JPG or PNG, up to 12 MB.</p></div></div>
+        <form id="analysis-form" class="form-card">
+          <div class="form-section-title"><span>01</span><div><b>Incident details</b><small>Identify the event and its known location.</small></div></div>
+          <div class="form-grid"><label>Incident name<input id="incident-name" name="incident_name" required maxlength="120" placeholder="e.g. Riverside flood assessment" /></label><label>Disaster type<select id="disaster-type" name="disaster_type"><option>Flood</option><option>Earthquake</option><option>Cyclone</option></select></label><label class="wide">Location description<input id="location-name" name="location_name" maxlength="160" placeholder="Town, district or known area (optional)" /></label><label>Latitude (optional)<input id="latitude" name="latitude" type="number" min="-90" max="90" step="any" placeholder="e.g. 13.0827" /></label><label>Longitude (optional)<input id="longitude" name="longitude" type="number" min="-180" max="180" step="any" placeholder="e.g. 80.2707" /></label></div>
+          <div class="form-section-title second"><span>02</span><div><b>Disaster imagery</b><small>Use satellite, UAV or aerial images where available.</small></div></div>
+          <label class="upload-zone" for="image-file"><input id="image-file" type="file" accept="image/jpeg,image/png" required /><span class="upload-symbol">⇧</span><b id="upload-label">Choose an image or drop it here</b><small>JPEG / PNG · Maximum 12 MB</small><img id="image-preview" alt="Selected image preview" hidden /></label>
+          <div class="form-actions"><span class="muted">API key remains on the backend; never enter it here.</span><button class="primary" id="analyse-button" type="submit">Run AI assessment <span>→</span></button></div>
+          <div id="analysis-progress" class="progress-box" hidden><div class="spinner"></div><div><b>Analysis in progress</b><small>YOLO detection and configured AI agents are running. This may take a few minutes on first model load.</small></div></div>
+        </form>
+      </section>
+
+      <section class="page" id="page-agents"><div class="section-head"><div><div class="eyebrow">MULTI-AGENT ORCHESTRATION</div><h2>AI agent monitor</h2><p class="subhead">Outputs below are from the selected completed incident.</p></div><select id="agent-incident" class="compact-select"><option value="">Select incident</option></select></div><div id="agent-results"><div class="empty-state">Run an analysis or select a completed incident to inspect agent outputs.</div></div></section>
+
+      <section class="page" id="page-map"><div class="section-head"><div><div class="eyebrow">LOCATION CONTEXT</div><h2>Geospatial intelligence</h2><p class="subhead">Only operator-provided coordinates are mapped. Pixel detections are never converted to GPS without georeferencing.</p></div><select id="map-incident" class="compact-select"><option value="">Select incident</option></select></div><div id="map" class="map-frame"></div><div id="map-caption" class="map-caption">Select an incident with supplied coordinates to view its location.</div></section>
+
+      <section class="page" id="page-planner"><div class="section-head"><div><div class="eyebrow">HUMAN-REVIEWED DECISION SUPPORT</div><h2>Emergency response planner</h2><p class="subhead">Run a transparent what-if simulation. This does not optimise routes or dispatch resources.</p></div></div><div class="planner-grid"><div class="form-card"><label>Completed incident<select id="planner-incident"><option value="">Select incident</option></select></label><label>Blocked road names (one per line)<textarea id="blocked-roads" rows="3" placeholder="Road closure reported by field team"></textarea></label><label>Unavailable resource IDs (one per line)<textarea id="unavailable-resources" rows="3" placeholder="Resource IDs entered in your resource register"></textarea></label><label>Additional scenario note<textarea id="planner-note" rows="2" maxlength="500" placeholder="Optional verified scenario change"></textarea></label><button id="run-simulation" class="primary" type="button">Run what-if simulation →</button></div><div id="simulation-result" class="result-card"><div class="empty-state">Simulation results will appear here. Use verified local information only.</div></div></div><div class="section-head spaced"><div><div class="eyebrow">OPERATOR-ENTERED INVENTORY</div><h2>Resource register</h2></div></div><form id="resource-form" class="form-card resource-form"><label>Resource name<input id="resource-name" required maxlength="120" placeholder="e.g. Rescue boat 01" /></label><label>Type<input id="resource-type" required maxlength="80" placeholder="Boat, medical team, supplies" /></label><label>Quantity<input id="resource-quantity" type="number" min="1" max="10000" value="1" /></label><label>Availability<select id="resource-availability"><option value="available">Available</option><option value="unavailable">Unavailable</option><option value="maintenance">Maintenance</option></select></label><button class="secondary" type="submit">＋ Add resource</button></form><div id="resource-list" class="list-panel"><div class="empty-state">No operator-entered resources yet.</div></div></section>
+
+      <section class="page" id="page-history"><div class="section-head"><div><div class="eyebrow">PERSISTED INCIDENT RECORDS</div><h2>Incident history</h2></div><button class="secondary" id="refresh-history">↻ Refresh</button></div><div id="history-list" class="list-panel"><div class="empty-state">Connect the backend to load incident history.</div></div></section>
+
+      <section class="page" id="page-reports"><div class="section-head"><div><div class="eyebrow">DATA EXPORT</div><h2>Reports & exports</h2><p class="subhead">Export object detections to CSV and valid geographic points to GeoJSON.</p></div></div><div class="form-card"><label>Choose incident<select id="report-incident"><option value="">Select incident</option></select></label><div class="export-actions"><button id="export-csv" class="secondary" disabled>↓ Export detections CSV</button><button id="export-geojson" class="secondary" disabled>↓ Export GeoJSON</button></div><p class="muted small">CSV contains image-pixel bounding boxes. GeoJSON includes only valid operator-supplied geographic coordinates; pixel coordinates are not exported as GPS.</p></div></section>
+
+      <section class="page" id="page-settings"><div class="section-head"><div><div class="eyebrow">CONNECTION CONFIGURATION</div><h2>Settings</h2><p class="subhead">Connect this Netlify website to your separately hosted FastAPI backend.</p></div></div><form id="settings-form" class="form-card"><label>FastAPI backend URL<input id="backend-url" type="url" placeholder="https://your-api.up.railway.app" required /></label><p class="muted small">Enter the public HTTPS base URL of your deployed backend, without a trailing slash. This URL is saved in this browser only. Do not enter your Gemini API key here.</p><div class="form-actions"><button class="primary" type="submit">Save and test connection</button><button class="secondary" type="button" id="clear-backend">Clear URL</button></div></form><div class="config-note"><b>Deployment architecture</b><p>Netlify hosts this static frontend. FastAPI, YOLO and Gemini run on a separate backend service such as Railway. The backend must allow this Netlify site's exact origin through its CORS setting.</p></div></section>
+
+      <footer class="main-footer">RESQ INTELLIGENCE <span>·</span> AI-assisted disaster assessment prototype <span>·</span> Human verification required</footer>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
